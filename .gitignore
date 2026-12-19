@@ -1,0 +1,10 @@
+# Maven build directory
+target/
+
+# Environment files
+.env
+application-local.properties
+
+# IntelliJ
+.idea/
+*.iml
