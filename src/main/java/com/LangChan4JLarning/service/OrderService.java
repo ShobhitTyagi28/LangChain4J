@@ -5,6 +5,6 @@ import org.springframework.stereotype.Service;
 
 
 public interface OrderService {
-     OrdersDto getOrderStatus(String id);
+    public OrdersDto getOrderStatus(String id);;
     public OrdersDto cancelOrder(String id);
 }

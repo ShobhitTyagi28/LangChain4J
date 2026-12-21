@@ -10,7 +10,7 @@ public class OrdersDto {
     private Long id;
     private String currentLocation;
     private String customerName;
-    private LocalDate expectedDelivery; // may be null
+    private String expectedDelivery; // may be null
     private String orderId;
     private String paymentStatus;
     private String productName;

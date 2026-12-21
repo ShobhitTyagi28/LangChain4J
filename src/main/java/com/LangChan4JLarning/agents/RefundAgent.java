@@ -1,9 +1,11 @@
 package com.LangChan4JLarning.agents;
 
+import com.LangChan4JLarning.dto.OrdersDto;
+import com.LangChan4JLarning.dto.RefundDecision;
+import com.LangChan4JLarning.dto.RefundPolicyDTO;
 import dev.langchain4j.agentic.Agent;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
-import dev.langchain4j.service.spring.AiService;
 
 public interface RefundAgent {
     @UserMessage("""
@@ -21,8 +23,19 @@ public interface RefundAgent {
         """)
     @Agent(
             outputKey = "refundDecision",
-            description = "This agent is responsible for handling refund-related tasks, including checking refund status."
+            description = """
+        Checks whether an order is eligible for a refund
+        using the refund policy.
+
+        This agent only determines refund eligibility.
+
+        It does not authorize or execute refunds.
+
+        For refund eligibility enquiries, return the
+        eligibility decision without requesting
+        human approval.
+        """
     )
-    public String checkRefund(@V("request") String request,@V("orderDetails") String orderDetails);
+    public RefundDecision checkRefund(@V("request") String request, @V("orderDetails") OrdersDto orderDetails);
 
 }
