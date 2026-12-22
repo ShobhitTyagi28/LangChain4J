@@ -1,5 +1,8 @@
 package com.LangChan4JLarning.agents;
 
+import com.LangChan4JLarning.dto.OrdersDto;
+import com.LangChan4JLarning.dto.RefundDecision;
+import com.LangChan4JLarning.dto.RefundPolicyDTO;
 import dev.langchain4j.agentic.Agent;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
@@ -25,6 +28,6 @@ public interface ResponseAgent {
             outputKey = "finalResponse",
             description = "Create final response."
     )
-    public String checkResponse(@V("request") String request, @V("orderDetails") String orderDetails,
-                                @V("shippingDetails") String shippingDetails, @V("refundDecision") String refundDecision);
+    public String checkResponse(@V("request") String request, @V("orderDetails") OrdersDto orderDetails,
+                                @V("shippingDetails") String shippingDetails, @V("refundDecision") RefundDecision refundDecision);
 }

@@ -1,5 +1,6 @@
 package com.LangChan4JLarning.agents;
 
+import com.LangChan4JLarning.dto.OrdersDto;
 import dev.langchain4j.agentic.Agent;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
@@ -18,6 +19,6 @@ public interface ShippingAgent {
             name = "ShippingAgent",
             outputKey = "shippingDetails",
             description = "This agent is responsible for checking the shipping status of orders." )
-    String checkShipping(@V("request") String request,@V("orderDetails") String orderDetails);
+    String checkShipping(@V("request") String request,@V("orderDetails") OrdersDto orderDetails);
 
 }

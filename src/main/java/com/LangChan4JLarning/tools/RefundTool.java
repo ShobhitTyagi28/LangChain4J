@@ -1,5 +1,6 @@
 package com.LangChan4JLarning.tools;
 
+import com.LangChan4JLarning.dto.RefundDecision;
 import com.LangChan4JLarning.dto.RefundPolicyDTO;
 import com.LangChan4JLarning.service.RefundService;
 import dev.langchain4j.agent.tool.Tool;
@@ -12,9 +13,13 @@ public class RefundTool {
     private RefundService refundService;
 
     @Tool("check whether an order is eligible for refund or not")
-    public RefundPolicyDTO checkRefundStatus(String orderStatus) {
+    public RefundDecision checkRefundStatus(String orderStatus) {
         System.out.println("Tool called checkRefundStatus with order status: "+orderStatus);
 
-        return refundService.chekRefundStatus(orderStatus);
+        RefundPolicyDTO policy = refundService.chekRefundStatus(orderStatus);
+        return  new RefundDecision(
+                policy.getEligible(),
+                policy.getMessage()
+        );
     }
 }

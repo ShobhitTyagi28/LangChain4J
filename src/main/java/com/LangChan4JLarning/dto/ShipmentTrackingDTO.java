@@ -17,7 +17,7 @@ public class ShipmentTrackingDTO {
 
     private String currentLocation;
 
-    private LocalDate estimatedDelivery;
+    private String estimatedDelivery;
 
     private String shipmentStatus;
 }

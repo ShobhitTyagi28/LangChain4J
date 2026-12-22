@@ -1,8 +1,10 @@
 package com.LangChan4JLarning.controller;
 
+import com.LangChan4JLarning.agents.OrderAgentForMultiAgents;
 import com.LangChan4JLarning.agents.OrderAiAgent;
 import com.LangChan4JLarning.agents.ProjectAIAgent;
 import com.LangChan4JLarning.agents.WorkflowSupportAgent;
+import com.LangChan4JLarning.dto.OrdersDto;
 import dev.langchain4j.agentic.supervisor.SupervisorAgent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +19,8 @@ public class AiSupportedController {
     private OrderAiAgent orderAiAgent;
     @Autowired
     private WorkflowSupportAgent workflowSupportAgent;
+    @Autowired
+    private OrderAgentForMultiAgents orderAgent;
 
     private ProjectAIAgent projectAIAgent;;
     public AiSupportedController(ProjectAIAgent projectAIAgent) {
@@ -44,4 +48,6 @@ public class AiSupportedController {
     public String supervisorSupport(@RequestParam String request){
         return supervisorAgent.invoke(request);
     }
+
+
 }

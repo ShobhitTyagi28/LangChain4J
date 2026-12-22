@@ -1,4 +1,5 @@
 package com.LangChan4JLarning.agents;
+import com.LangChan4JLarning.dto.OrdersDto;
 import dev.langchain4j.agentic.Agent;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
@@ -16,7 +17,7 @@ public interface OrderAgentForMultiAgents {
             outputKey = "orderDetails",
             description = "This agent is responsible for handling order-related tasks, including checking order status and canceling orders."
     )
-    String checkOrder(@V("request") String request);
+    OrdersDto checkOrder(@V("request") String request);
 
 
 }
