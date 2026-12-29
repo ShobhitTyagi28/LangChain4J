@@ -5,6 +5,7 @@ import com.LangChan4JLarning.agents.OrderAiAgent;
 import com.LangChan4JLarning.agents.ProjectAIAgent;
 import com.LangChan4JLarning.agents.WorkflowSupportAgent;
 import com.LangChan4JLarning.dto.OrdersDto;
+import com.LangChan4JLarning.service.SupervisorConversationService;
 import dev.langchain4j.agentic.supervisor.SupervisorAgent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +22,8 @@ public class AiSupportedController {
     private WorkflowSupportAgent workflowSupportAgent;
     @Autowired
     private OrderAgentForMultiAgents orderAgent;
+    @Autowired
+    private SupervisorConversationService supervisorConversationService;;
 
     private ProjectAIAgent projectAIAgent;;
     public AiSupportedController(ProjectAIAgent projectAIAgent) {
@@ -44,10 +47,14 @@ public class AiSupportedController {
         return workflowSupportAgent.handle(request);
     }
 
-    @GetMapping("/supervisor")
-    public String supervisorSupport(@RequestParam String request){
-        return supervisorAgent.invoke(request);
-    }
+//    @GetMapping("/supervisor")
+//    public String supervisorSupport(@RequestParam String request){
+//        return supervisorAgent.invoke(request);
+//    }
 
+    @GetMapping("/supervisor")
+    public String supervisorSupport(@RequestParam String conversationId,@RequestParam String request) {
+        return supervisorConversationService.chat(conversationId,request);
+    }
 
 }

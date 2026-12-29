@@ -4,6 +4,8 @@ import com.LangChan4JLarning.agents.*;
 import com.LangChan4JLarning.dto.OrdersDto;
 import com.LangChan4JLarning.dto.RefundDecision;
 import com.LangChan4JLarning.dto.RefundPolicyDTO;
+import com.LangChan4JLarning.memory.RedisChatMemoryStore;
+import com.LangChan4JLarning.service.ConversationContextResolver;
 import com.LangChan4JLarning.service.OrderService;
 import com.LangChan4JLarning.service.RefundService;
 import com.LangChan4JLarning.tools.OrderTool;
@@ -14,7 +16,9 @@ import dev.langchain4j.agentic.scope.AgenticScope;
 import dev.langchain4j.agentic.supervisor.SupervisorAgent;
 import dev.langchain4j.agentic.supervisor.SupervisorResponseStrategy;
 import dev.langchain4j.agentic.workflow.HumanInTheLoop;
+import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.service.AiServices;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,6 +27,12 @@ import java.io.BufferedReader;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.LangChan4JLarning.memory.RedisChatMemoryStore;
+
+import dev.langchain4j.memory.chat.ChatMemoryProvider;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
+
+import org.springframework.beans.factory.annotation.Value;
 
 @Configuration
 public class AgentConfig {
@@ -202,7 +212,7 @@ public class AgentConfig {
                     String request = scope.readState("request", "");
 
                     Pattern pattern = Pattern.compile(
-                            "\\bORD-\\d+\\b",
+                            "\\bORD\\d+\\b",
                             Pattern.CASE_INSENSITIVE
                     );
 
@@ -348,6 +358,28 @@ public class AgentConfig {
                     """)
                 .inputKey(OrdersDto.class, "orderDetails")
                 .outputKey("refundDecision")
+                .build();
+    }
+
+    @Bean
+    public ChatMemoryProvider chatMemoryProvider(RedisChatMemoryStore redisChatMemoryStore,@Value("${app.ai.memory.max-messages:20}")
+            int maxMessages) {
+
+        return memoryId ->
+                MessageWindowChatMemory.builder()
+                        .id(memoryId)
+                        .maxMessages(maxMessages)
+                        .chatMemoryStore(redisChatMemoryStore)
+                        .build();
+    }
+
+    @Bean
+    ConversationContextResolver conversationContextResolver(
+            ChatModel chatModel) {
+
+        return AiServices
+                .builder(ConversationContextResolver.class)
+                .chatModel(chatModel)
                 .build();
     }
 }
